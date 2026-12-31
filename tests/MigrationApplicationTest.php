@@ -476,7 +476,7 @@ final class MigrationApplicationTest
         $command = sprintf(
             '%s %s --help 2>&1',
             escapeshellarg(PHP_BINARY),
-            escapeshellarg(dirname(__DIR__) . '/bin/rector-datetime-immutable'),
+            escapeshellarg(__DIR__ . '/../bin/rector-datetime-immutable'),
         );
 
         exec($command, $lines, $exitCode);
@@ -491,13 +491,13 @@ final class MigrationApplicationTest
         ?string $rector = null,
     ): MigrationApplication {
         return new MigrationApplication(
-            rectorBinary: $rector ?? dirname(__DIR__) . '/vendor/bin/rector',
-            preflightConfig: dirname(__DIR__) . '/config/preflight.php',
-            migrationConfig: dirname(__DIR__) . '/config/migration.php',
-            reportConfig: dirname(__DIR__) . '/config/report.php',
-            acknowledgeConfig: dirname(__DIR__) . '/config/acknowledge.php',
-            doctrinePreflightConfig: dirname(__DIR__) . '/config/preflight-doctrine.php',
-            doctrineMigrationConfig: dirname(__DIR__) . '/config/migration-doctrine.php',
+            rectorBinary: $rector ?? __DIR__ . '/../vendor/bin/rector',
+            preflightConfig: __DIR__ . '/../config/preflight.php',
+            migrationConfig: __DIR__ . '/../config/migration.php',
+            reportConfig: __DIR__ . '/../config/report.php',
+            acknowledgeConfig: __DIR__ . '/../config/acknowledge.php',
+            doctrinePreflightConfig: __DIR__ . '/../config/preflight-doctrine.php',
+            doctrineMigrationConfig: __DIR__ . '/../config/migration-doctrine.php',
             stdout: static function (string $message) use (&$stdout): void {
                 $stdout .= $message;
             },
